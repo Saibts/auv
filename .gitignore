@@ -8,4 +8,6 @@ __pycache__/
 .pytest_cache/
 *.swp
 *~
-auv_snapshot_*.jpg
+*.mp4
+*.jpg
+*.png

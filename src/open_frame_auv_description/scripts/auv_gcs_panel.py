@@ -236,6 +236,10 @@ class AUVGCSWindow(QMainWindow):
             }
         """)
 
+        self.is_recording = False
+        self.recorder_writer = None
+        self.record_filename = None
+
         self.init_ui()
 
         # Update Timer (30 Hz)
@@ -316,6 +320,17 @@ class AUVGCSWindow(QMainWindow):
         self.btn_snapshot = QPushButton("📸 Save Camera Snapshot")
         self.btn_snapshot.clicked.connect(self.save_snapshot)
         vis_controls.addWidget(self.btn_snapshot)
+
+        self.btn_record = QPushButton("⏺ Record Video")
+        self.btn_record.setStyleSheet("""
+            background-color: #7b1fa2;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 4px;
+        """)
+        self.btn_record.clicked.connect(self.toggle_recording)
+        vis_controls.addWidget(self.btn_record)
 
         cam_layout.addLayout(vis_controls)
         left_box.addWidget(cam_group)
@@ -653,6 +668,33 @@ class AUVGCSWindow(QMainWindow):
             self.btn_snapshot.setText("⚠️ Waiting for Camera...")
             QTimer.singleShot(2000, lambda: self.btn_snapshot.setText("📸 Save Camera Snapshot"))
 
+    def toggle_recording(self):
+        if not self.is_recording:
+            if self.node.latest_image is None:
+                self.btn_record.setText("⚠️ No Camera Signal")
+                QTimer.singleShot(2000, self.reset_record_btn_style)
+                return
+            save_dir = "/home/sailakshmi/auv_ws"
+            self.record_filename = os.path.join(save_dir, f"auv_recording_{int(time.time())}.mp4")
+            h, w = self.node.latest_image.shape[:2]
+            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+            self.recorder_writer = cv2.VideoWriter(self.record_filename, fourcc, 20.0, (w, h))
+            self.is_recording = True
+            self.btn_record.setText("⏹ Stop Recording")
+            self.btn_record.setStyleSheet("background-color: #d90429; color: white; font-weight: bold; padding: 6px 12px; border-radius: 4px;")
+        else:
+            self.is_recording = False
+            if self.recorder_writer is not None:
+                self.recorder_writer.release()
+                self.recorder_writer = None
+            self.btn_record.setText("✓ Video Saved!")
+            self.btn_record.setStyleSheet("background-color: #2e7d32; color: white; font-weight: bold; padding: 6px 12px; border-radius: 4px;")
+            QTimer.singleShot(2500, self.reset_record_btn_style)
+
+    def reset_record_btn_style(self):
+        self.btn_record.setText("⏺ Record Video")
+        self.btn_record.setStyleSheet("background-color: #7b1fa2; color: white; font-weight: bold; padding: 6px 12px; border-radius: 4px;")
+
     def process_cv_hud(self, frame):
         """Underwater Computer Vision pipeline: detects subsea pipeline & gate targets."""
         hud = frame.copy()
@@ -716,6 +758,8 @@ class AUVGCSWindow(QMainWindow):
         # Update Video Stream
         if self.node.latest_image is not None:
             processed = self.process_cv_hud(self.node.latest_image)
+            if self.is_recording and self.recorder_writer is not None:
+                self.recorder_writer.write(processed)
             rgb = cv2.cvtColor(processed, cv2.COLOR_BGR2RGB)
             h, w, ch = rgb.shape
             bytes_per_line = ch * w
@@ -803,6 +847,8 @@ def main():
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
     finally:
+        if hasattr(window, 'recorder_writer') and window.recorder_writer is not None:
+            window.recorder_writer.release()
         node.emergency_stop()
         node.destroy_node()
         if rclpy.ok():
