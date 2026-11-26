@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(open_frame_auv_description)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes launch rviz worlds DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/thrust_allocator.py scripts/depth_sensor.py scripts/auv_gcs_panel.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,433 @@
+<?xml version="1.0"?>
+<scenario>
+	<solver>
+		<multithreading max_physics_threads="8"/>
+	</solver>
+
+	<environment>
+		<ned latitude="42.0" longitude="3.0"/>
+		<ocean>
+			<water density="1025.0" jerlov="0.2"/>
+			<waves height="0.0"/>
+			<current type="uniform">
+				<velocity xyz="0.05 0.02 0.0"/>
+			</current>
+		</ocean>
+		<atmosphere>
+			<sun azimuth="135.0" elevation="50.0"/>
+		</atmosphere>
+	</environment>
+
+	<materials>
+		<material name="Foam" density="350.0" restitution="0.2"/>
+		<material name="AirPocket" density="1.2" restitution="0.1"/>
+		<material name="Aluminium" density="2700.0" restitution="0.6"/>
+		<material name="Acrylic" density="1180.0" restitution="0.4"/>
+		<material name="Steel" density="7850.0" restitution="0.7"/>
+		<material name="Sand" density="1600.0" restitution="0.2"/>
+		<material name="Rock" density="2600.0" restitution="0.5"/>
+		<friction_table>
+			<friction material1="Aluminium" material2="Sand" static="0.6" dynamic="0.4"/>
+			<friction material1="Aluminium" material2="Rock" static="0.6" dynamic="0.4"/>
+			<friction material1="Foam" material2="Sand" static="0.7" dynamic="0.5"/>
+			<friction material1="Steel" material2="Sand" static="0.5" dynamic="0.3"/>
+			<friction material1="Acrylic" material2="Sand" static="0.5" dynamic="0.3"/>
+		</friction_table>
+	</materials>
+
+	<looks>
+		<look name="yellow_foam" rgb="0.95 0.82 0.05" roughness="0.35"/>
+		<look name="black_metal" rgb="0.16 0.18 0.21" roughness="0.3" metalness="0.7"/>
+		<look name="anodized_blue" rgb="0.12 0.45 0.75" roughness="0.25" metalness="0.8"/>
+		<look name="acrylic" rgb="0.2 0.5 0.65" roughness="0.1" metalness="0.1"/>
+		<look name="dome" rgb="0.1 0.1 0.1" roughness="0.1" metalness="0.0"/>
+		<look name="thruster_orange" rgb="0.95 0.45 0.05" roughness="0.3" metalness="0.2"/>
+		<look name="seabed_sand" rgb="0.65 0.60 0.45" roughness="0.9"/>
+		<look name="pipeline_look" rgb="0.8 0.3 0.1" roughness="0.3" metalness="0.5"/>
+		<look name="pylon_look" rgb="0.75 0.75 0.2" roughness="0.4" metalness="0.6"/>
+	</looks>
+
+	<!-- Seabed floor at 15m depth -->
+	<static name="Seabed" type="plane">
+		<material name="Sand"/>
+		<look name="seabed_sand"/>
+		<world_transform xyz="0.0 0.0 15.0" rpy="0.0 0.0 0.0"/>
+	</static>
+
+	<!-- Underwater Inspection Pipeline -->
+	<static name="Pipeline" type="cylinder">
+		<dimensions radius="0.35" height="30.0"/>
+		<material name="Steel"/>
+		<look name="pipeline_look"/>
+		<world_transform xyz="0.0 5.0 14.65" rpy="1.570796 0.0 0.0"/>
+	</static>
+
+	<!-- Underwater Inspection / Docking Pylon -->
+	<static name="DockingPylon" type="cylinder">
+		<dimensions radius="0.25" height="12.0"/>
+		<material name="Steel"/>
+		<look name="pylon_look"/>
+		<world_transform xyz="4.0 0.0 9.0" rpy="0.0 0.0 0.0"/>
+	</static>
+
+	<!-- Open-Frame AUV Robot Definition -->
+	<robot name="open_frame_auv" fixed="false" self_collisions="false">
+		<base_link name="base_link" type="compound" physics="submerged">
+			<!-- Foam float block on top for stability and positive righting moment -->
+			<external_part name="FloatBlock" type="model" physics="submerged" buoyant="true">
+				<physical>
+					<mesh filename="float_block.stl" scale="1.0"/>
+					<thickness value="0.01"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Foam"/>
+				<mass value="1.45"/>
+				<look name="yellow_foam"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<!-- Electronics Tube & End Caps -->
+			<external_part name="ElectronicsTube" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="electronics_tube.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Acrylic"/>
+				<look name="acrylic"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="ElectronicsCapFront" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="electronics_tube_cap_front.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Aluminium"/>
+				<look name="anodized_blue"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="ElectronicsCapRear" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="electronics_tube_cap_rear.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Aluminium"/>
+				<look name="anodized_blue"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<!-- Battery Tube & End Caps -->
+			<external_part name="BatteryTube" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="battery_tube.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Aluminium"/>
+				<look name="black_metal"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="BatteryCapFront" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="battery_tube_cap_front.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Aluminium"/>
+				<look name="anodized_blue"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="BatteryCapRear" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="battery_tube_cap_rear.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Aluminium"/>
+				<look name="anodized_blue"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<!-- Camera Dome -->
+			<external_part name="CameraDome" type="model" physics="submerged" buoyant="false">
+				<physical>
+					<mesh filename="camera_dome.stl" scale="1.0"/>
+					<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				</physical>
+				<material name="Acrylic"/>
+				<look name="dome"/>
+				<compound_transform xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			</external_part>
+
+			<!-- Structural Frame (Rails, Posts, Plates) -->
+			<external_part name="FrameRailTopS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_top_long_S.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailTopP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_top_long_P.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailTopCrossA" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_top_cross_A.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailTopCrossF" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_top_cross_F.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailBottomS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_bottom_long_S.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailBottomP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_bottom_long_P.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailBottomCrossA" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_bottom_cross_A.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="FrameRailBottomCrossF" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="rail_bottom_cross_F.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="PostAS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="post_AS.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="PostAP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="post_AP.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="PostFS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="post_FS.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="PostFP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="post_FP.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="TubePlateA" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="tube_plate_A.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="TubePlateF" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="tube_plate_F.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrShelfFP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_shelf_FP.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrShelfFS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_shelf_FS.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrShelfAP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_shelf_AP.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrShelfAS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_shelf_AS.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrVBaseP" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_v_base_P.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+			<external_part name="ThrVBaseS" type="model" physics="submerged" buoyant="false">
+				<physical><mesh filename="thr_v_base_S.stl" scale="1.0"/><origin xyz="0 0 0" rpy="0 0 0"/></physical>
+				<material name="Aluminium"/><look name="black_metal"/>
+				<compound_transform xyz="0 0 0" rpy="0 0 0"/>
+			</external_part>
+
+			<!-- Sealed buoyant cylinders with realistic mass allocation (trimmed for neutral/slight positive buoyancy) -->
+			<internal_part name="ElectronicsTubeBuoyancy" type="cylinder" physics="submerged" buoyant="true">
+				<dimensions radius="0.06" height="0.444"/>
+				<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				<material name="AirPocket"/>
+				<mass value="3.6"/>
+				<look name="acrylic"/>
+				<compound_transform xyz="0.0 0.0 0.06" rpy="0.0 1.570796 0.0"/>
+			</internal_part>
+
+			<internal_part name="BatteryTubeBuoyancy" type="cylinder" physics="submerged" buoyant="true">
+				<dimensions radius="0.05" height="0.444"/>
+				<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+				<material name="AirPocket"/>
+				<mass value="3.6"/>
+				<look name="acrylic"/>
+				<compound_transform xyz="0.0 0.0 -0.075" rpy="0.0 1.570796 0.0"/>
+			</internal_part>
+		</base_link>
+
+		<!-- 6 Thrusters with true fluid dynamics -->
+		<actuator name="thruster_h_fwdport" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="0.235 0.15 -0.05" rpy="0.0 0.0 -0.785398"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<actuator name="thruster_h_fwdstbd" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="0.235 -0.15 -0.05" rpy="0.0 0.0 0.785398"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<actuator name="thruster_h_aftport" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="-0.235 0.15 -0.05" rpy="0.0 0.0 -2.356194"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<actuator name="thruster_h_aftstbd" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="-0.235 -0.15 -0.05" rpy="0.0 0.0 2.356194"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<actuator name="thruster_v_port" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="0.0 0.15 0.0" rpy="0.0 -1.570796 0.0"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<actuator name="thruster_v_stbd" type="thruster">
+			<link name="base_link"/>
+			<origin xyz="0.0 -0.15 0.0" rpy="0.0 -1.570796 0.0"/>
+			<specs max_setpoint="35.0" inverted_setpoint="false" normalized_setpoint="true"/>
+			<propeller diameter="0.08" right="true">
+				<mesh filename="thruster_motor.stl" scale="1.0"/>
+				<material name="Aluminium"/>
+				<look name="thruster_orange"/>
+			</propeller>
+			<rotor_dynamics type="zero_order"/>
+			<thrust_model type="quadratic">
+				<thrust_coeff forward="35.0" reverse="30.0"/>
+			</thrust_model>
+		</actuator>
+
+		<!-- Underwater Headlights -->
+		<light name="HeadlightPort">
+			<link name="base_link"/>
+			<origin xyz="0.25 0.12 0.06" rpy="0.0 0.1 0.0"/>
+			<specs illuminance="15000.0" radius="0.05" cone_angle="50.0"/>
+			<color rgb="1.0 1.0 0.95"/>
+		</light>
+
+		<light name="HeadlightStarboard">
+			<link name="base_link"/>
+			<origin xyz="0.25 -0.12 0.06" rpy="0.0 0.1 0.0"/>
+			<specs illuminance="15000.0" radius="0.05" cone_angle="50.0"/>
+			<color rgb="1.0 1.0 0.95"/>
+		</light>
+
+		<!-- Sensors -->
+		<sensor name="camera" type="camera" rate="20.0">
+			<link name="base_link"/>
+			<origin xyz="0.286 0.0 0.06" rpy="0.0 0.0 0.0"/>
+			<specs resolution_x="640" resolution_y="480" horizontal_fov="80.0"/>
+			<ros_publisher topic="/auv/camera/image_raw"/>
+		</sensor>
+
+		<sensor name="imu" type="imu" rate="100.0">
+			<link name="base_link"/>
+			<origin xyz="0.0 0.0 0.06" rpy="0.0 0.0 0.0"/>
+			<noise angle="0.0001" angular_velocity="0.0003"/>
+			<ros_publisher topic="/auv/imu"/>
+		</sensor>
+
+		<sensor name="pressure" type="pressure" rate="30.0">
+			<link name="base_link"/>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<noise pressure="5.0"/>
+			<ros_publisher topic="/auv/pressure"/>
+		</sensor>
+
+		<sensor name="dvl" type="dvl" rate="10.0">
+			<link name="base_link"/>
+			<origin xyz="0.0 0.0 -0.1" rpy="0.0 3.14159 0.0"/>
+			<specs beam_angle="30.0"/>
+			<range velocity="5.0 5.0 5.0" altitude_min="0.2" altitude_max="30.0"/>
+			<noise velocity="0.001" altitude="0.001"/>
+			<ros_publisher topic="/auv/dvl" altitude_topic="/auv/altitude"/>
+		</sensor>
+
+		<sensor name="odometry" type="odometry" rate="30.0">
+			<link name="base_link"/>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<ros_publisher topic="/auv/odometry"/>
+		</sensor>
+
+		<!-- ROS 2 Control Interface for thrusters -->
+		<ros_subscriber thrusters="/auv/thruster_setpoints"/>
+		<ros_publisher thrusters="/auv/thruster_state"/>
+
+		<world_transform xyz="0.0 0.0 1.0" rpy="0.0 0.0 0.0"/>
+	</robot>
+</scenario>

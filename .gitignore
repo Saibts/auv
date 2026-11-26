@@ -1,0 +1,11 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.swp
+*~
+auv_snapshot_*.jpg

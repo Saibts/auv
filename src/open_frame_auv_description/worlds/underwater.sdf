@@ -1,0 +1,302 @@
+<?xml version="1.0"?>
+<!-- Realistic Sea / Ocean World for Gazebo Harmonic with Subsea Infrastructure -->
+<sdf version="1.9">
+  <world name="underwater">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.003</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Essential Gazebo Plugins -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1025</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1.2</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+    <gravity>0 0 -9.81</gravity>
+
+    <!-- Initial Camera view looking directly at the spawned robot at z = -2.0m -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-2.8 0.0 -1.6 0 0.1 0</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <!-- Ocean Atmosphere & Underwater Lighting -->
+    <scene>
+      <ambient>0.06 0.18 0.28 1.0</ambient>
+      <background>0.02 0.08 0.16 1.0</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <!-- Sun rays filtering down through water surface -->
+    <light type="directional" name="ocean_sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.25 0.58 0.68 1.0</diffuse>
+      <specular>0.2 0.45 0.55 1.0</specular>
+      <direction>-0.25 0.15 -0.95</direction>
+    </light>
+
+    <!-- Secondary diffused caustic sea lighting -->
+    <light type="directional" name="ocean_ambient_fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.10 0.25 0.35 1.0</diffuse>
+      <direction>0.3 -0.2 -0.9</direction>
+    </light>
+
+    <!-- ==================== WATER SURFACE ==================== -->
+    <model name="ocean_surface">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="surface_visual">
+          <geometry><plane><normal>0 0 1</normal><size>120 120</size></plane></geometry>
+          <material>
+            <ambient>0.05 0.40 0.65 0.45</ambient>
+            <diffuse>0.10 0.55 0.75 0.45</diffuse>
+            <specular>0.8 0.9 1.0 0.8</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== OCEAN SEABED ==================== -->
+    <model name="ocean_seabed">
+      <static>true</static>
+      <pose>0 0 -10.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>100 100 0.4</size></box></geometry>
+        </collision>
+        <visual name="sand_floor">
+          <geometry><box><size>100 100 0.4</size></box></geometry>
+          <material>
+            <ambient>0.48 0.44 0.32 1.0</ambient>
+            <diffuse>0.58 0.52 0.38 1.0</diffuse>
+            <specular>0.05 0.05 0.03 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== NATURAL SEABED ROCK FORMATIONS ==================== -->
+    <model name="reef_rock_1">
+      <static>true</static>
+      <pose>6.0 5.0 -9.2 0.2 0.1 0.7</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.5 2.5 1.6</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>3.5 2.5 1.6</size></box></geometry>
+          <material>
+            <ambient>0.24 0.26 0.24 1.0</ambient>
+            <diffuse>0.32 0.35 0.32 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="reef_rock_2">
+      <static>true</static>
+      <pose>-7.0 -6.0 -9.1 -0.1 0.2 1.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 3.0 1.8</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>4.0 3.0 1.8</size></box></geometry>
+          <material>
+            <ambient>0.22 0.25 0.23 1.0</ambient>
+            <diffuse>0.30 0.33 0.30 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="reef_rock_3">
+      <static>true</static>
+      <pose>8.0 -8.0 -9.3 0.1 -0.15 2.1</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.8 2.2 1.4</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>2.8 2.2 1.4</size></box></geometry>
+          <material>
+            <ambient>0.26 0.28 0.25 1.0</ambient>
+            <diffuse>0.35 0.38 0.34 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== SUBSEA OIL & GAS INSPECTION PIPELINE ==================== -->
+    <!-- Main subsea pipeline extending along Y-axis at X = 2.0, Z = -9.6m -->
+    <model name="subsea_pipeline">
+      <static>true</static>
+      <pose>2.0 0.0 -9.65 1.570796 0 0</pose>
+      <link name="pipe_link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.28</radius><length>40.0</length></cylinder></geometry>
+        </collision>
+        <visual name="pipeline_body">
+          <geometry><cylinder><radius>0.28</radius><length>40.0</length></cylinder></geometry>
+          <material>
+            <ambient>0.85 0.48 0.08 1.0</ambient>
+            <diffuse>0.92 0.52 0.10 1.0</diffuse>
+            <specular>0.4 0.4 0.4 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pipeline Concrete Support Saddles -->
+    <model name="pipe_support_1">
+      <static>true</static>
+      <pose>2.0 -10.0 -9.85 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.9 0.6 0.3</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.9 0.6 0.3</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient><diffuse>0.6 0.6 0.6 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pipe_support_2">
+      <static>true</static>
+      <pose>2.0 0.0 -9.85 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.9 0.6 0.3</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.9 0.6 0.3</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient><diffuse>0.6 0.6 0.6 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pipe_support_3">
+      <static>true</static>
+      <pose>2.0 10.0 -9.85 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.9 0.6 0.3</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.9 0.6 0.3</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient><diffuse>0.6 0.6 0.6 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pipeline Valve Station / Manifold (Inspection Target) -->
+    <model name="pipeline_valve_station">
+      <static>true</static>
+      <pose>2.0 2.5 -9.2 0 0 0</pose>
+      <link name="valve_link">
+        <collision name="col"><geometry><box><size>0.8 0.8 0.7</size></box></geometry></collision>
+        <visual name="housing">
+          <geometry><box><size>0.8 0.8 0.7</size></box></geometry>
+          <material><ambient>0.2 0.2 0.25 1.0</ambient><diffuse>0.3 0.3 0.35 1.0</diffuse></material>
+        </visual>
+        <visual name="valve_wheel">
+          <pose>0 0 0.42 1.570796 0 0</pose>
+          <geometry><cylinder><radius>0.22</radius><length>0.08</length></cylinder></geometry>
+          <material><ambient>0.85 0.1 0.1 1.0</ambient><diffuse>0.95 0.15 0.15 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== UNDERWATER NAVIGATION & INSPECTION GATE ==================== -->
+    <!-- Positioned at X = 3.5m, Y = 0.0m, Z = -2.5m (direct line-of-sight from spawn) -->
+    <model name="inspection_gate">
+      <static>true</static>
+      <pose>3.5 0.0 -2.5 0 0 0</pose>
+      <!-- Left Post -->
+      <link name="gate_left_post">
+        <pose>0 -1.2 0 0 0 0</pose>
+        <collision name="col"><geometry><cylinder><radius>0.07</radius><length>2.2</length></cylinder></geometry></collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>2.2</length></cylinder></geometry>
+          <material><ambient>0.95 0.55 0.05 1.0</ambient><diffuse>0.98 0.65 0.1 1.0</diffuse></material>
+        </visual>
+      </link>
+      <!-- Right Post -->
+      <link name="gate_right_post">
+        <pose>0 1.2 0 0 0 0</pose>
+        <collision name="col"><geometry><cylinder><radius>0.07</radius><length>2.2</length></cylinder></geometry></collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>2.2</length></cylinder></geometry>
+          <material><ambient>0.95 0.55 0.05 1.0</ambient><diffuse>0.98 0.65 0.1 1.0</diffuse></material>
+        </visual>
+      </link>
+      <!-- Top Crossbar with Visual Marker -->
+      <link name="gate_top_bar">
+        <pose>0 0 1.1 1.570796 0 0</pose>
+        <collision name="col"><geometry><cylinder><radius>0.07</radius><length>2.4</length></cylinder></geometry></collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>2.4</length></cylinder></geometry>
+          <material><ambient>0.95 0.55 0.05 1.0</ambient><diffuse>0.98 0.65 0.1 1.0</diffuse></material>
+        </visual>
+        <!-- Center Target Ring for Vision Tracking -->
+        <visual name="center_target">
+          <pose>0 0 0 0 1.570796 0</pose>
+          <geometry><cylinder><radius>0.24</radius><length>0.05</length></cylinder></geometry>
+          <material><ambient>0.1 0.85 0.3 1.0</ambient><diffuse>0.2 0.95 0.4 1.0</diffuse></material>
+        </visual>
+      </link>
+      <!-- Bottom Crossbar -->
+      <link name="gate_bottom_bar">
+        <pose>0 0 -1.1 1.570796 0 0</pose>
+        <collision name="col"><geometry><cylinder><radius>0.07</radius><length>2.4</length></cylinder></geometry></collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.07</radius><length>2.4</length></cylinder></geometry>
+          <material><ambient>0.95 0.55 0.05 1.0</ambient><diffuse>0.98 0.65 0.1 1.0</diffuse></material>
+        </visual>
+      </link>
+      <!-- Anchoring tether down to the seabed -->
+      <link name="tether">
+        <pose>0 0 -4.2 0 0 0</pose>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.02</radius><length>6.2</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1.0</ambient><diffuse>0.3 0.3 0.3 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== SUBSEA RESEARCH STATION & DOCKING POD ==================== -->
+    <!-- Positioned at X = -4.0m, Y = 4.0m, Z = -9.2m -->
+    <model name="subsea_docking_station">
+      <static>true</static>
+      <pose>-4.0 4.0 -9.1 0 0 0.5</pose>
+      <link name="base_structure">
+        <collision name="col"><geometry><box><size>2.2 2.2 0.8</size></box></geometry></collision>
+        <visual name="platform">
+          <geometry><box><size>2.2 2.2 0.8</size></box></geometry>
+          <material><ambient>0.2 0.35 0.45 1.0</ambient><diffuse>0.25 0.45 0.55 1.0</diffuse></material>
+        </visual>
+        <!-- Telemetry Mast -->
+        <visual name="mast">
+          <pose>0 0 1.2 0 0 0</pose>
+          <geometry><cylinder><radius>0.08</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.8 0.8 0.2 1.0</ambient><diffuse>0.9 0.9 0.3 1.0</diffuse></material>
+        </visual>
+        <!-- Flashing Beacon light housing on mast top -->
+        <visual name="beacon_dome">
+          <pose>0 0 2.05 0 0 0</pose>
+          <geometry><sphere><radius>0.18</radius></sphere></geometry>
+          <material><ambient>0.1 0.7 0.9 1.0</ambient><diffuse>0.2 0.85 1.0 1.0</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

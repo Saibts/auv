@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<!-- Open-frame AUV (BlueROV2-style). Generated from the CAD model. Units: metres, kg. x forward, y starboard, z up.
+     Mass and inertia are ESTIMATES: aluminium parts 2700 kg/m3, foam 400 kg/m3, lumped electronics 2.0 kg, battery 3.0 kg, thrusters 0.35 kg each. -->
+<robot name="open_frame_auv">
+  <material name="frame"><color rgba="0.16 0.18 0.21 1"/></material>
+  <material name="plate"><color rgba="0.55 0.58 0.62 1"/></material>
+  <material name="tube"><color rgba="0.16 0.50 0.62 1"/></material>
+  <material name="cap"><color rgba="0.30 0.65 0.78 1"/></material>
+  <material name="batt"><color rgba="0.85 0.64 0.0 1"/></material>
+  <material name="float"><color rgba="0.92 0.78 0.16 1"/></material>
+  <material name="dome"><color rgba="0.12 0.12 0.12 1"/></material>
+  <material name="thr"><color rgba="0.88 0.48 0.12 1"/></material>
+  <material name="shroud"><color rgba="0.27 0.29 0.33 1"/></material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00309738 3.07914e-18 0.0294098" rpy="0 0 0"/>
+      <mass value="27.0422"/>
+      <inertia ixx="0.905283" ixy="6.67488e-17" ixz="-0.00256223" iyy="1.17986" iyz="7.91716e-18" izz="0.956747"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_top_long_S.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_top_long_P.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_top_cross_A.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_top_cross_F.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_bottom_long_S.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_bottom_long_P.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_bottom_cross_A.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/rail_bottom_cross_F.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/post_AS.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/post_AP.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/post_FS.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/post_FP.stl"/></geometry><material name="frame"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/electronics_tube.stl"/></geometry><material name="tube"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/electronics_tube_cap_front.stl"/></geometry><material name="cap"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/electronics_tube_cap_rear.stl"/></geometry><material name="cap"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/battery_tube.stl"/></geometry><material name="batt"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/battery_tube_cap_front.stl"/></geometry><material name="cap"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/battery_tube_cap_rear.stl"/></geometry><material name="cap"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/camera_dome.stl"/></geometry><material name="dome"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/tube_plate_A.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/tube_plate_F.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/float_block.stl"/></geometry><material name="float"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_shelf_FP.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_shelf_FS.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_shelf_AP.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_shelf_AS.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_v_base_P.stl"/></geometry><material name="plate"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thr_v_base_S.stl"/></geometry><material name="plate"/></visual>
+    <collision><origin xyz="0 0 0.06"/><geometry><box size="0.444 0.1064 0.1064"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.075"/><geometry><box size="0.444 0.0886 0.0886"/></geometry></collision>
+    <collision><origin xyz="0 0 0.22"/><geometry><box size="0.52 0.47 0.07"/></geometry></collision>
+  </link>
+  <link name="thruster_h_fwdport">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_h_fwdport_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_h_fwdport"/>
+    <origin xyz="0.235 0.15 -0.05" rpy="0.785398 1.5708 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="thruster_h_fwdstbd">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_h_fwdstbd_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_h_fwdstbd"/>
+    <origin xyz="0.235 -0.15 -0.05" rpy="-0.785398 1.5708 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="thruster_h_aftport">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_h_aftport_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_h_aftport"/>
+    <origin xyz="-0.235 0.15 -0.05" rpy="0.785398 -1.5708 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="thruster_h_aftstbd">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_h_aftstbd_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_h_aftstbd"/>
+    <origin xyz="-0.235 -0.15 -0.05" rpy="-0.785398 -1.5708 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="thruster_v_port">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_v_port_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_v_port"/>
+    <origin xyz="0 0.15 0" rpy="0 -0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="thruster_v_stbd">
+    <inertial><mass value="0.350"/><inertia ixx="0.000317917" ixy="0" ixz="0" iyy="0.000317917" iyz="0" izz="0.000214375"/></inertial>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_motor.stl"/></geometry><material name="thr"/></visual>
+    <visual><geometry><mesh filename="package://open_frame_auv_description/meshes/thruster_shroud.stl"/></geometry><material name="shroud"/></visual>
+    <collision><geometry><box size="0.078 0.078 0.085"/></geometry></collision>
+  </link>
+  <joint name="thruster_v_stbd_joint" type="continuous">
+    <parent link="base_link"/><child link="thruster_v_stbd"/>
+    <origin xyz="0 -0.15 0" rpy="0 -0 0"/><axis xyz="0 0 1"/>
+  </joint>
+  <link name="camera_link"/>
+  <joint name="camera_link_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.286 0 0.06" rpy="0 0 0"/></joint>
+  <link name="imu_link"/>
+  <joint name="imu_link_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 0.06" rpy="0 0 0"/></joint>
+  <!-- Gazebo Harmonic (ROS 2 Jazzy): thrusters take N on /model/open_frame_auv/joint/<joint>/cmd_thrust -->
+  <gazebo>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_h_fwdport_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_h_fwdstbd_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_h_aftport_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_h_aftstbd_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_v_port_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>open_frame_auv</namespace><joint_name>thruster_v_stbd_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.076</propeller_diameter>
+      <max_thrust_cmd>35</max_thrust_cmd><min_thrust_cmd>-30</min_thrust_cmd>
+    </plugin>
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name><water_density>1025</water_density>
+      <xU>-8</xU><yV>-12</yV><zW>-15</zW><kP>-1.0</kP><mQ>-1.5</mQ><nR>-1.5</nR>
+      <xUabsU>-80</xUabsU><yVabsV>-100</yVabsV><zWabsW>-140</zWabsW><kPabsP>-4</kPabsP><mQabsQ>-6</mQabsQ><nRabsR>-6</nRabsR>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame><robot_base_frame>base_link</robot_base_frame><odom_publish_frequency>20</odom_publish_frequency><dimensions>3</dimensions>
+    </plugin>
+  </gazebo>
+  <!-- Simulated sensors, attached to base_link at the camera_link / imu_link poses -->
+  <gazebo reference="base_link">
+    <!-- Powerful forward subsea LED headlight for illumination -->
+    <light type="spot" name="auv_headlight">
+      <pose>0.28 0 0.1 0 0.15 0</pose>
+      <diffuse>0.85 0.95 1.0 1.0</diffuse>
+      <specular>0.5 0.5 0.5 1.0</specular>
+      <attenuation>
+        <range>30.0</range>
+        <constant>0.2</constant>
+        <linear>0.05</linear>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0.5</inner_angle>
+        <outer_angle>1.1</outer_angle>
+        <falloff>1.0</falloff>
+      </spot>
+      <direction>1 0 -0.15</direction>
+    </light>
+    <sensor name="camera" type="camera">
+      <pose>0.286 0 0.06 0 0 0</pose><always_on>true</always_on><update_rate>15</update_rate><topic>auv/camera/image_raw</topic><gz_frame_id>camera_link</gz_frame_id>
+      <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.05</near><far>30</far></clip></camera>
+    </sensor>
+    <sensor name="imu" type="imu">
+      <pose>0 0 0.06 0 0 0</pose><always_on>true</always_on><update_rate>100</update_rate><topic>auv/imu</topic><gz_frame_id>imu_link</gz_frame_id>
+      <imu>
+        <angular_velocity><x><noise type="gaussian"><mean>0</mean><stddev>0.0003</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.0003</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.0003</stddev></noise></z></angular_velocity>
+        <linear_acceleration><x><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></z></linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+</robot>
